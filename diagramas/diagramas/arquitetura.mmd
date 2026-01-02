@@ -1,0 +1,38 @@
+flowchart TB
+    Usuarios[Usuários<br/>(Gerentes / Farmacêuticos)]
+    QuickSight[Amazon QuickSight<br/>Dashboards e Análises]
+    S3[Amazon S3<br/>Armazenamento de vendas e estoque]
+    Lambda[AWS Lambda<br/>Processamento e automação ETL]
+    DynamoDB[Amazon DynamoDB<br/>Banco de Dados em tempo real]
+    SNS[Amazon SNS<br/>Alertas: Estoque baixo / Vencimento]
+
+    Usuarios --> QuickSight
+    QuickSight --> S3
+    S3 --> Lambda
+    Lambda --> DynamoDB
+    Lambda --> SNS
+
+
+                   +---------------------------+
+                   |        Usuários           |
+                   | (Gerentes / Farmacêuticos)|
+                   +-------------+-------------+
+                                 |
+                                 v
+                     +-----------------------+
+                     |     Amazon QuickSight |
+                     | Dashboards e Análises |
+                     +-----------+-----------+
+                                 |
+                                 v
++------------------+     +------------------+     +------------------+
+|   Amazon S3      | --> |   AWS Lambda     | --> |  Amazon DynamoDB |
+| Armazenamento de |     | Processamento e  |     | Banco de Dados   |
+| vendas, estoque  |     | automação ETL    |     | em tempo real    |
++------------------+     +------------------+     +------------------+
+                                 |
+                                 v
+                     +---------------------------+
+                     | Amazon SNS (Alertas)      |
+                     | Estoque baixo / Vencimento|
+                     +---------------------------+
